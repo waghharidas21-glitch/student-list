@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+    <meta charset="UTF-8">
+    
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            padding: 20px;
+        }
+        h1 {
+            text-align: center;
+            color: #2c3e50;
+        }
+        h3 {
+            text-align: center;
+            font-weight: normal;
+            color: #555;
+        }
+        .box {
+            background: white;
+            padding: 15px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+        }
+        input, button {
+            padding: 8px;
+            margin: 5px 0;
+            width: 100%;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+        }
+        th, td {
+            border: 1px solid #000;
+            padding: 8px;
+            text-align: center;
+        }
+        th {
+            background-color: #e6e6e6;
+        }
+        button {
+            background-color: #27ae60;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #219150;
+        }
+    </style>
+</head>
+<body>
+
+<!-- Title Section -->
+<div class="box">
+  <h1>श्री माऊली सर्वांगीण विकास बालसंस्कार शिबीर -२०२६</h1>
+<h3>श्री ज्ञानभास्कर सेवा संस्थान हिंगणी (खु) र.न.ई. ६०७ द्वारा संचालित</h3>
+ </div>
+
+<!-- Registration Form -->
+<div class="box">
+    <h2>विद्यार्थी नोंदणी</h2>
+    <input type="text" id="name" placeholder="विद्यार्थ्यांचे नाव">
+    <input type="text" id="village" placeholder="गाव">
+    <input type="text" id="mobile" placeholder="मो. नं.">
+    <input type="text" id="schoolClass" placeholder="शाळेचा वर्ग">
+    <input type="text" id="campYear" placeholder="शिबिर वर्ष">
+    <input type="text" id="donation" placeholder="इच्छुक देणगी (ऐच्छिक)">
+    <button onclick="addStudent()">नोंदणी करा</button>
+</div>
+
+<!-- Excel Style Table -->
+<div class="box">
+    <h2>विद्यार्थ्यांची यादी</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>अ. क्र.</th>
+                <th>विद्यार्थ्यांचे नाव</th>
+                <th>गाव</th>
+                <th>मो. नं.</th>
+                <th>शाळेचा वर्ग</th>
+                <th>शिबिर वर्ष</th>
+                <th>इच्छुक देणगी</th>
+                <th>नोंद दिनांक व वेळ</th>
+            </tr>
+        </thead>
+        <tbody id="studentTable"></tbody>
+    </table>
+</div>
+
+<script>
+    let students = JSON.parse(localStorage.getItem("students")) || [];
+
+    function addStudent() {
+        let name = document.getElementById("name").value;
+        let village = document.getElementById("village").value;
+        let mobile = document.getElementById("mobile").value;
+        let schoolClass = document.getElementById("schoolClass").value;
+        let campYear = document.getElementById("campYear").value;
+        let donation = document.getElementById("donation").value;
+        let now = new Date();
+        let dateTime = now.toLocaleString("mr-IN");
+
+        if (name === "" || village === "" || mobile === "" || schoolClass === "" || campYear === "") {
+            alert("कृपया आवश्यक माहिती भरा");
+            return;
+        }
+           students.push({ 
+            name, village, mobile, schoolClass, campYear, donation, dateTime 
+            });
+
+                document.getElementById("name").value = "";
+        document.getElementById("village").value = "";
+        document.getElementById("mobile").value = "";
+        document.getElementById("schoolClass").value = "";
+        document.getElementById("campYear").value = "";
+        document.getElementById("donation").value = "";
+
+        showStudents();
+    }
+
+    function showStudents() {
+        let table = document.getElementById("studentTable");
+        table.innerHTML = "";
+
+        students.forEach((s, index) => {
+            table.innerHTML += `
+                <tr>
+                    <td>${index + 1}</td>
+                    <td>${s.name}</td>
+                    <td>${s.village}</td>
+                    <td>${s.mobile}</td>
+                    <td>${s.schoolClass}</td>
+                    <td>${s.campYear}</td>
+                    <td>${s.donation || "-"}</td>0
+                    <td>${s.dateTime}</td>
+                </tr>
+            `;
+        });
+    }
+
+    showStudents();
+</script>
+
+</body>
+</html>
